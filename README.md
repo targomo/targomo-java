@@ -52,6 +52,7 @@ nexus and to the maven repo (last is only possibly from master).
 ## Release Notes
 
 ### 0.51.0
+* Support year-to-year data on charts
 
 ### 0.50.0
 * Remove `inactiveSourceAddresses` and  `inactiveGeometrySources` parameters from `StatisticTravelOptions`
