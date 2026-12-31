@@ -21,6 +21,7 @@ public class StatisticsInZoneCriterionDefinition extends CriterionDefinition imp
 
     private final Integer statisticGroupId;
     private final Integer statisticCollectionId;
+    private final Integer statisticCollectionPeriod;
 
     @NotEmpty
     private final List<Short> statisticsIds;

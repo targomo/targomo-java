@@ -5,6 +5,7 @@ import com.targomo.client.api.StatisticTravelOptions;
 import com.targomo.client.api.exception.TargomoClientException;
 import com.targomo.client.api.request.config.JacksonRequestConfigurator;
 import com.targomo.client.api.request.enums.StatisticMethod;
+import com.targomo.client.api.response.StatisticsComparisonResponse;
 import com.targomo.client.api.response.StatisticsGeometryValuesResponse;
 import com.targomo.client.api.response.StatisticsResponse;
 import com.targomo.client.api.util.IOUtil;
@@ -25,6 +26,7 @@ import java.util.function.Supplier;
 public class StatisticsRequest {
 
 	private static final String VALUES_GEOMETRY = "values/geometry";
+	private static final String CHARTS_DEPENDENT_COMPARE = "charts/dependent/compare";
 	private final Client client;
 	private final StatisticTravelOptions travelOptions;
 	private final MultivaluedMap<String, Object> headers;
@@ -70,6 +72,15 @@ public class StatisticsRequest {
 
 	public StatisticsGeometryValuesResponse getValuesGeometry() throws TargomoClientException {
 		return get(VALUES_GEOMETRY, this::validateGeometryValuesResponse);
+	}
+
+	/**
+	 * Request the dependent charts comparing the {@link StatisticTravelOptions#getReferencedStatisticIds() referenced
+	 * statistics} (of possibly different periods) and evaluating the {@link StatisticTravelOptions#getMathExpressions()
+	 * math expressions} with a single routing.
+	 */
+	public StatisticsComparisonResponse getChartsDependentCompare() throws TargomoClientException {
+		return get(CHARTS_DEPENDENT_COMPARE, this::validateComparisonResponse);
 	}
 
 	/**
@@ -157,6 +168,22 @@ public class StatisticsRequest {
 		return validateResponse(response,
 				() -> new StatisticsGeometryValuesResponse(travelOptions, JsonUtil.parseString(IOUtil.getResultString(response)), requestStart),
 				() -> new StatisticsGeometryValuesResponse(travelOptions, "gateway-time-out", roundTripTime, requestStart));
+	}
+
+	/**
+	 * Validate HTTP response and return a StatisticsComparisonResponse
+	 * @param response HTTP response
+	 * @param requestStart Beginning of execution in milliseconds
+	 * @param roundTripTime Execution time in milliseconds
+	 * @return StatisticsComparisonResponse
+	 * @throws TargomoClientException In case of errors other than GatewayTimeout
+	 */
+	private StatisticsComparisonResponse validateComparisonResponse(final Response response, final long requestStart, final long roundTripTime)
+			throws TargomoClientException {
+
+		return validateResponse(response,
+				() -> new StatisticsComparisonResponse(travelOptions, JsonUtil.parseString(IOUtil.getResultString(response)), requestStart),
+				() -> new StatisticsComparisonResponse(travelOptions, requestStart));
 	}
 
 	@FunctionalInterface
