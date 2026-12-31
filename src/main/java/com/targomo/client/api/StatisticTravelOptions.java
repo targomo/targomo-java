@@ -78,6 +78,31 @@ public class StatisticTravelOptions extends TravelOptions {
 
     private List<String> customGeometryFeatureIds = new ArrayList<>();
 
+    /**
+     * Statistic ids referenced by a key (e.g. {@code charts/dependent/compare}). The keys can be used in
+     * {@link #mathExpressions}.
+     */
+    private Map<String,Short> referencedStatisticIds = null;
+
+    /**
+     * Optional per-reference period selection. Maps each key of {@link #referencedStatisticIds} to the
+     * {@code periodOrder} of the collection period its statistic should be read from. Keys absent here fall back to
+     * {@link #statisticCollectionPeriod} (or the default period). Enables comparing statistics of different periods
+     * within a single request; periods are matched cell-by-cell via a shared geometry group.
+     */
+    private Map<String,Integer> referencedStatisticIdsPeriods = null;
+
+    /**
+     * Named math expressions over the keys of {@link #referencedStatisticIds}, e.g. {@code "{pop_p2} - {pop_p1}"}.
+     */
+    private Map<String, String> mathExpressions = null;
+
+    /**
+     * Whether the results of the {@link #referencedStatisticIds} are returned in addition to the results of the
+     * {@link #mathExpressions}.
+     */
+    private Boolean returnReferencedStatistics = true;
+
     @Override
     public String toString(){
         StringBuilder builder = new StringBuilder(super.toString());
@@ -126,6 +151,14 @@ public class StatisticTravelOptions extends TravelOptions {
         builder.append(valuesGeometryAggregation);
         builder.append("\n\tfilterStatsValuesByPercentile: ");
         builder.append(filterStatsValuesByPercentile);
+        builder.append("\n\treferencedStatisticIds: ");
+        builder.append(referencedStatisticIds != null ? referencedStatisticIds.toString() : "[]");
+        builder.append("\n\treferencedStatisticIdsPeriods: ");
+        builder.append(referencedStatisticIdsPeriods != null ? referencedStatisticIdsPeriods.toString() : "[]");
+        builder.append("\n\tmathExpressions: ");
+        builder.append(mathExpressions != null ? mathExpressions.toString() : "[]");
+        builder.append("\n\treturnReferencedStatistics: ");
+        builder.append(returnReferencedStatistics);
         builder.append("\n}\n");
         return builder.toString();
     }
