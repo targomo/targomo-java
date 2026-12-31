@@ -51,6 +51,9 @@ nexus and to the maven repo (last is only possibly from master).
 
 ## Release Notes
 
+### 0.52.0
+
+
 ### 0.51.0
 * Support year-to-year data on charts
 
